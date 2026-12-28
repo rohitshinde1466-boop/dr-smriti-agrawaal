@@ -3,12 +3,16 @@ import { content, fill, pageTitle, type Lang } from "./content";
 
 export const viewport: Viewport = { themeColor: "#fcf9f2", width: "device-width", initialScale: 1 };
 
+// Vercel supplies the live domain; NEXT_PUBLIC_SITE_URL overrides it
+const live = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (live ? `https://${live}` : "http://localhost:3100");
+
 export function metadataFor(lang: Lang): Metadata {
   const t = content[lang];
   const title = pageTitle(lang);
   const description = `${fill(t.heroLead)} ${fill(t.heroNote)}`;
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100"),
+    metadataBase: new URL(siteUrl),
     title, description,
     alternates: { canonical: lang === "en" ? "/" : `/${lang}`, languages: { en: "/", hi: "/hi" } },
     openGraph: { title, description, images: ["/share.png"], type: "website" },
