@@ -383,6 +383,7 @@ dd{overflow-wrap:anywhere}
 @keyframes open{from{clip-path:circle(0 at var(--vx) var(--vy))}to{clip-path:circle(150% at var(--vx) var(--vy))}}
 
 @media(max-width:1240px){
+  .seal{left:53%}
   .top{grid-template-columns:auto 1fr auto auto auto}
   .top nav{display:none}
   .lang{justify-self:end}
